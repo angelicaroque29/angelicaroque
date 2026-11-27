@@ -40,17 +40,17 @@ async function stripeRequest<T>(path: string, init?: { method?: string; body?: U
   return (await response.json()) as T;
 }
 
-export async function createAgenteCheckout(origin: string) {
+export async function createAgenteCheckout(origin: string, locale: "es" | "en" = "es") {
   const body = new URLSearchParams({
     mode: "payment",
-    locale: "es",
+    locale,
     "line_items[0][quantity]": "1",
     success_url: `${origin}${agenteOffer.thanksPath}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${agenteOffer.path}`,
     allow_promotion_codes: "true",
     customer_creation: "always",
     "metadata[product]": agenteOffer.id,
-    "payment_intent_data[description]": agenteOffer.name,
+    "payment_intent_data[description]": locale === "en" ? agenteOffer.nameEn : agenteOffer.name,
     "payment_intent_data[metadata][product]": agenteOffer.id,
   });
 
@@ -60,8 +60,11 @@ export async function createAgenteCheckout(origin: string) {
   } else {
     body.set("line_items[0][price_data][currency]", agenteOffer.currency);
     body.set("line_items[0][price_data][unit_amount]", String(agenteOffer.salePriceCents));
-    body.set("line_items[0][price_data][product_data][name]", agenteOffer.name);
-    body.set("line_items[0][price_data][product_data][description]", agenteOffer.description);
+    body.set("line_items[0][price_data][product_data][name]", locale === "en" ? agenteOffer.nameEn : agenteOffer.name);
+    body.set(
+      "line_items[0][price_data][product_data][description]",
+      locale === "en" ? agenteOffer.descriptionEn : agenteOffer.description
+    );
   }
 
   return stripeRequest<CheckoutSession>("/checkout/sessions", { method: "POST", body });

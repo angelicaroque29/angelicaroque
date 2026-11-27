@@ -1,7 +1,11 @@
 export const agenteOffer = {
   id: "agente-editor-ia",
   name: "Agente Editor de Video con IA",
-  description: "Tú grabas, Claude edita. Agente editor de video para Mac y Windows, con panel visual, 31 animaciones, 11 sonidos y guía en español.",
+  nameEn: "AI Video Editing Agent",
+  description:
+    "Tú grabas, Claude edita. Agente editor de video para Mac y Windows, con panel visual, 31 animaciones, 11 sonidos y guía en español.",
+  descriptionEn:
+    "You record, Claude edits. A video editing agent for Mac and Windows, with a visual panel, 31 animations, 11 sounds, and a guide in Spanish.",
   regularPrice: 30,
   salePrice: 9.99,
   salePriceCents: 999,

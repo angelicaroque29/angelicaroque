@@ -1,24 +1,25 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "@/lib/i18n/context";
 import { siteConfig } from "@/lib/site-config";
+import { agenteCopy } from "./copy";
 
 export function PaymentNotice() {
   const status = useSearchParams().get("pago");
+  const { locale } = useLocale();
+  const copy = agenteCopy[locale];
   if (status !== "pendiente" && status !== "error") return null;
 
   return (
     <div role="status" className="ag-notice">
-      <p className="font-semibold">
-        {status === "pendiente" ? "El pago en línea se activa muy pronto." : "No pudimos abrir el pago."}
-      </p>
+      <p className="font-semibold">{status === "pendiente" ? copy.noticeSoon : copy.noticeError}</p>
       <p className="mt-1">
-        {status === "pendiente" ? "Mientras tanto, " : "Inténtalo de nuevo o "}
-        escríbeme por{" "}
+        {status === "pendiente" ? copy.noticeSoonLead : copy.noticeErrorLead} {copy.noticeWrite}{" "}
         <a href={siteConfig.instagramDmUrl} target="_blank" rel="noreferrer">
           Instagram
         </a>{" "}
-        o a <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> y te lo envío.
+        {copy.thanksOr} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> {copy.noticeSend}
       </p>
     </div>
   );

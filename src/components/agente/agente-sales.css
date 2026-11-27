@@ -10,6 +10,17 @@
   color: var(--ag-ink);
 }
 
+.ag-header__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ag-lead--light {
+  color: rgba(255, 255, 255, 0.8);
+}
+
 .ag-header form {
   flex-shrink: 0;
 }
