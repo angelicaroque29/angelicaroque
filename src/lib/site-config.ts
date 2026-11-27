@@ -24,7 +24,7 @@ export const siteConfig = {
   calEmbedUrl:
     process.env.NEXT_PUBLIC_CAL_EMBED_URL?.trim() ||
     `${calLink}?embed=true&theme=light`,
-  email: "angieintech.business@gmail.com",
+  email: "aroquesystems@gmail.com",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "7864610791",
   phoneDisplay: "(786) 461-0791",
   whatsappUrl:
