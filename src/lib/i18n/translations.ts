@@ -5,6 +5,7 @@ const es = {
       links: [
         { label: "Servicios", href: "/#services" },
         { label: "Casos", href: "/casos/contratista-estructura" },
+        { label: "Agente", href: "/agente" },
         { label: "Cómo trabajo", href: "/#how-it-works" },
         { label: "Sobre mí", href: "/#about" },
       ],
@@ -373,6 +374,7 @@ const en = {
       links: [
         { label: "Services", href: "/#services" },
         { label: "Cases", href: "/en/cases/structural-contractor" },
+        { label: "Agent", href: "/agente" },
         { label: "How I work", href: "/#how-it-works" },
         { label: "About", href: "/#about" },
       ],
